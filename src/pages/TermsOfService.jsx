@@ -60,7 +60,7 @@ const TermsOfService = () => {
           <section className="privacy-section" id="#bookings-intro">
             <h2>2. Matching &amp; Introductions</h2>
             <p>
-              When you submit a request through our Find a Companion or Post-Op Recovery forms, our team reviews your interests, location, and requirements to match you with a vetted companion in your area (focusing Nationwide in Essex and surrounding communities).
+              When you submit a request through our Find a Companion or Post-Op Recovery forms, our team reviews your interests, location, and requirements to match you with a vetted companion in your area.
             </p>
             <ul>
               <li><strong>Initial Consultation:</strong> An introductory conversation or meeting is arranged to ensure both parties feel comfortable and aligned.</li>

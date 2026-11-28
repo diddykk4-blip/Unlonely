@@ -106,7 +106,7 @@ const HowItWorks = () => {
             Ready to get started?
           </h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '540px', margin: '0 auto 1.75rem', fontSize: '1.05rem' }}>
-            Fill out our quick matching form and we will introduce you to your companion. Nationwide in Essex.
+            Fill out our quick matching form and we will introduce you to your companion. Personally matched with a vetted companion near you.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/find-a-companion" className="btn btn-primary btn-large">
