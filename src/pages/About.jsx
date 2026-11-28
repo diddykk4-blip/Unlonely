@@ -1,10 +1,23 @@
 import React from 'react';
 import { Heart, Users, ShieldCheck, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 
 const About = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "About Us", url: "https://unlonely.uk/about" }
+  ]);
+
   return (
     <div className="animate-fade-in">
+      <SEO 
+        title="About Our Companionship Mission | Unlonely"
+        description="Learn about Unlonely's mission to combat loneliness through trusted, non-medical companionship for older adults and post-surgery recovery in the UK."
+        pathname="about"
+        schema={[breadcrumbs]}
+      />
       {/* Mini Hero Header */}
       <section className="mini-hero">
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>

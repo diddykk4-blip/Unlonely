@@ -5,6 +5,9 @@ import WizardLayout from '../components/WizardLayout';
 import { TextInput, SelectInput, CheckboxGroup, SingleCheckbox, TextArea, SelectableCard } from '../components/FormElements';
 import { submitApplication } from '../services/api';
 import { triggerWelcomeEmail } from '../services/emailService';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
+import { trackEvent } from '../utils/analytics';
 
 const INITIAL_STATE = {
   whoIsThisFor: '',
@@ -103,6 +106,7 @@ const FindCompanion = () => {
 
   const handleNext = async () => {
     if (currentStep < 5) {
+      trackEvent('find_companion_step', { step: currentStep + 1 });
       setCurrentStep(prev => prev + 1);
     } else {
       // Frontend validation check
@@ -123,6 +127,7 @@ const FindCompanion = () => {
           }
         };
         await submitApplication('client_intake', payload);
+        trackEvent('find_companion_submit', { whoIsThisFor: formData.whoIsThisFor });
         setIsSuccess(true);
 
         // Fire-and-forget branded welcome email confirmation (non-blocking)
@@ -149,6 +154,12 @@ const FindCompanion = () => {
   if (isSuccess) {
     return (
       <div className="container" style={{ padding: '4rem 1rem' }}>
+        <SEO 
+          title="Enquiry Received | Unlonely"
+          description="Thank you for reaching out to Unlonely. We will carefully review your companionship enquiry."
+          pathname="find-a-companion"
+          noindex={true}
+        />
         <div className="success-screen animate-fade-in text-center">
           <CheckCircle2 size={80} className="success-icon" />
           <h1 className="wizard-title mb-sm">Thank you.</h1>
@@ -355,9 +366,21 @@ const FindCompanion = () => {
     ""
   ];
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Find a Companion", url: "https://unlonely.uk/find-a-companion" }
+  ]);
+
   return (
-    <WizardLayout
-      title={currentStep === 1 ? "" : "Find a companion"}
+    <>
+      <SEO 
+        title="Find a Companion | Unlonely"
+        description="Find a trusted, vetted companion near you for friendly home visits, conversation, and accompanied outings. Fill out our simple matching form."
+        pathname="find-a-companion"
+        schema={[breadcrumbs]}
+      />
+      <WizardLayout
+        title={currentStep === 1 ? "" : "Find a companion"}
       intro={stepIntros[currentStep - 1]}
       currentStep={currentStep}
       totalSteps={5}
@@ -370,6 +393,7 @@ const FindCompanion = () => {
     >
       {renderStepContent()}
     </WizardLayout>
+    </>
   );
 };
 

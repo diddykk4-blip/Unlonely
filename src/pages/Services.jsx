@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Coffee, Map, PhoneCall, Calendar, Smile, ShoppingBag, Sparkles } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getServiceSchema, getBreadcrumbSchema } from '../utils/structuredData';
 import './Services.css';
 
 const Services = () => {
@@ -42,8 +44,25 @@ const Services = () => {
     }
   ];
 
+  const serviceSchema = getServiceSchema({
+    name: "Unlonely Companionship Services",
+    description: "Friendly home visits, accompanied outings and walks, phone check-ins, and non-medical appointment accompaniment.",
+    url: "https://unlonely.uk/services"
+  });
+
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Services", url: "https://unlonely.uk/services" }
+  ]);
+
   return (
     <div className="services-page animate-fade-in">
+      <SEO 
+        title="Companionship Services: Home Visits, Outings & Calls | Unlonely"
+        description="Explore our flexible non-medical companionship services: friendly home visits, accompanied walks, phone check-ins, and shopping trips across the UK."
+        pathname="services"
+        schema={[serviceSchema, breadcrumbs]}
+      />
       {/* Mini Hero */}
       <section className="mini-hero">
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>

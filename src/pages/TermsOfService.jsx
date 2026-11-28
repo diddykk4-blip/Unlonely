@@ -1,11 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, FileText, AlertCircle, RefreshCw, CreditCard, Scale, Mail } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 import './PrivacyPolicy.css'; // Reuses matching clean typography and card styling
 
 const TermsOfService = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Terms of Service", url: "https://unlonely.uk/terms-of-service" }
+  ]);
+
   return (
     <div className="privacy-page animate-fade-in">
+      <SEO 
+        title="Terms of Service & Cancellation Policy | Unlonely"
+        description="Review Unlonely's Terms of Service: booking conditions, 48-hour cancellation policy, payment terms, DBS standards, and limitation of liability."
+        pathname="terms-of-service"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <header className="privacy-header">
           <span className="privacy-tag">Legal Terms &amp; Conditions</span>

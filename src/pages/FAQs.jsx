@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getFAQSchema, getBreadcrumbSchema } from '../utils/structuredData';
 
 const FAQs = () => {
   const faqs = [
@@ -29,10 +31,22 @@ const FAQs = () => {
     }
   ];
 
+  const faqSchema = getFAQSchema(faqs.map(f => ({ q: f.question, a: f.answer })));
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "FAQs", url: "https://unlonely.uk/faqs" }
+  ]);
+
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <div className="animate-fade-in section">
+      <SEO 
+        title="Frequently Asked Questions | Unlonely"
+        description="Find answers to common questions about Unlonely companionship services, DBS vetting, costs, booking for family, and cancellation policies."
+        pathname="faqs"
+        schema={[faqSchema, breadcrumbs]}
+      />
       <div className="container" style={{ maxWidth: '800px' }}>
         <h1 className="text-center mb-lg">Frequently Asked Questions</h1>
         

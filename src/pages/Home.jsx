@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Users, Clock, Heart, Phone, ArrowRight, ChevronDown, ShieldCheck, X } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getOrganizationSchema, getWebSiteSchema, getFAQSchema } from '../utils/structuredData';
 import './Home.css';
 
 const HOME_FAQS = [
@@ -38,6 +40,12 @@ const Home = () => {
   };
   return (
     <div className="home-page animate-fade-in">
+      <SEO 
+        title="Companionship for Older Adults in the UK | Unlonely"
+        description="Friendly, vetted non-medical companionship for older adults, post-surgery recovery, and adults living with disabilities across the UK. Book a companion."
+        pathname=""
+        schema={[getOrganizationSchema(), getWebSiteSchema(), getFAQSchema(HOME_FAQS)]}
+      />
       {/* Hero Section */}
       <section className="hero full-screen-hero">
         <div className="hero-overlay"></div>
@@ -156,8 +164,8 @@ const Home = () => {
             <div className="support-card">
               <h3>Older adults</h3>
               <p>Conversation, continuity and shared interests that help you stay socially connected on your own terms.</p>
-              <Link to="/who-we-support/older-adults" className="support-card-link">
-                Find out more <ArrowRight size={16} />
+              <Link to="/who-we-support/older-adults" className="support-card-link" aria-label="Learn more about companionship for older adults">
+                Learn more <ArrowRight size={16} />
               </Link>
             </div>
 
@@ -165,8 +173,8 @@ const Home = () => {
             <div className="support-card">
               <h3>Remote workers</h3>
               <p>Break the isolation of working from home with flexible phone or video companionship and local group walks.</p>
-              <Link to="/who-we-support/remote-workers" className="support-card-link">
-                Find out more <ArrowRight size={16} />
+              <Link to="/who-we-support/remote-workers" className="support-card-link" aria-label="Learn more about companionship for remote workers">
+                Learn more <ArrowRight size={16} />
               </Link>
             </div>
 
@@ -174,8 +182,8 @@ const Home = () => {
             <div className="support-card">
               <h3>New mothers</h3>
               <p>Adult conversation and connection during a major life transition. Unlonely does not provide childcare or medical advice.</p>
-              <Link to="/who-we-support/new-mothers" className="support-card-link">
-                Find out more <ArrowRight size={16} />
+              <Link to="/who-we-support/new-mothers" className="support-card-link" aria-label="Learn more about companionship for new mothers">
+                Learn more <ArrowRight size={16} />
               </Link>
             </div>
 
@@ -183,8 +191,8 @@ const Home = () => {
             <div className="support-card">
               <h3>People living with bereavement</h3>
               <p>Gentle companionship and shared time — not counselling or grief treatment — at a pace that feels right.</p>
-              <Link to="/who-we-support/bereavement" className="support-card-link">
-                Find out more <ArrowRight size={16} />
+              <Link to="/who-we-support/bereavement" className="support-card-link" aria-label="Learn more about companionship for people living with bereavement">
+                Learn more <ArrowRight size={16} />
               </Link>
             </div>
           </div>

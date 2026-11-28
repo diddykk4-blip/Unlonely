@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 
 const Blog = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Blog", url: "https://unlonely.uk/blog" }
+  ]);
+
   const posts = [
     {
       category: "Mental Wellbeing",
@@ -28,6 +35,12 @@ const Blog = () => {
 
   return (
     <div className="animate-fade-in section">
+      <SEO 
+        title="Resources & Wellbeing Insights | Unlonely"
+        description="Insights on healthy ageing, overcoming loneliness, social companionship, and community wellbeing from the Unlonely team."
+        pathname="blog"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <div className="text-center mb-lg">
           <h1>Resources & Blog</h1>

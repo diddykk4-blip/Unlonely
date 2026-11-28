@@ -1,8 +1,21 @@
 import { Shield, FileCheck, Lock, AlertCircle } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 
 const Safety = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Safety & Safeguarding", url: "https://unlonely.uk/safety" }
+  ]);
+
   return (
     <div className="animate-fade-in section">
+      <SEO 
+        title="Safety & Safeguarding Standards | Unlonely"
+        description="Learn how Unlonely protects clients: mandatory Enhanced DBS checks, safeguarding training, reference verification, and strict non-medical boundaries."
+        pathname="safety"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <div className="text-center mb-lg">
           <h1>Safety & Safeguarding</h1>

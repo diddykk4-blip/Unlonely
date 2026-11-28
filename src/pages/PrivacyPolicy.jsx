@@ -1,11 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Lock, FileText, CheckCircle, Mail, Phone, ExternalLink } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 import './PrivacyPolicy.css';
 
 const PrivacyPolicy = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Privacy Policy", url: "https://unlonely.uk/privacy-policy" }
+  ]);
+
   return (
     <div className="privacy-page animate-fade-in">
+      <SEO 
+        title="Privacy Policy & Data Protection | Unlonely"
+        description="Read Unlonely's Privacy Policy. Transparent, honest details on how we collect, store, and protect your personal data under UK GDPR and DPA 2018."
+        pathname="privacy-policy"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <header className="privacy-header">
           <span className="privacy-tag">Data Protection &amp; Privacy</span>

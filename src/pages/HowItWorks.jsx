@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Search, UserCheck, CalendarDays, HeartHandshake, Sparkles } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 
 const HowItWorks = () => {
   const steps = [
@@ -29,8 +31,19 @@ const HowItWorks = () => {
     }
   ];
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "How It Works", url: "https://unlonely.uk/how-it-works" }
+  ]);
+
   return (
     <div className="animate-fade-in">
+      <SEO 
+        title="How Our Companion Matching Works | Unlonely"
+        description="Learn how Unlonely matches you with a vetted, kind-hearted companion near you in 4 simple steps. Safe, flexible, and completely contract-free."
+        pathname="how-it-works"
+        schema={[breadcrumbs]}
+      />
       {/* Mini Hero Header */}
       <section className="mini-hero">
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>

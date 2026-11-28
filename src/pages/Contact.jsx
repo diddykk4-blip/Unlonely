@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, Clock, CheckCircle2 } from 'lucide-react';
 import { submitContactInquiry } from '../services/api';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 import './Contact.css';
 
 const Contact = () => {
@@ -46,8 +48,19 @@ const Contact = () => {
     }
   };
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Contact Us", url: "https://unlonely.uk/contact" }
+  ]);
+
   return (
     <div className="animate-fade-in section">
+      <SEO 
+        title="Contact Our Companionship Team | Unlonely"
+        description="Get in touch with Unlonely. Speak to our friendly UK team about companion matching, visits for loved ones, or recovery support."
+        pathname="contact"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <div className="text-center mb-lg">
           <h1>Get in Touch</h1>

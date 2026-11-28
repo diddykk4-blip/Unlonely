@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle2, ChevronDown, ShieldAlert, ArrowRight, Phone } from 'lucide-react';
 import { WHO_WE_SUPPORT_DATA } from '../data/whoWeSupportData';
+import SEO from '../components/SEO';
+import { getServiceSchema, getFAQSchema, getBreadcrumbSchema } from '../utils/structuredData';
 import './WhoWeSupportDetail.css';
 
 const WhoWeSupportDetail = () => {
@@ -13,8 +15,40 @@ const WhoWeSupportDetail = () => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  const groupNames = {
+    'older-adults': 'Older Adults',
+    'remote-workers': 'Remote Workers',
+    'new-mothers': 'New Mothers',
+    'bereavement': 'People Living with Bereavement'
+  };
+  const currentGroupName = groupNames[slug] || 'You';
+  const pageTitle = `Companionship for ${currentGroupName} | Unlonely`;
+  const pageDescription = data.heroSubtitle;
+  const pageUrl = `https://unlonely.uk/who-we-support/${slug || 'older-adults'}`;
+
+  const serviceSchema = getServiceSchema({
+    name: data.title,
+    description: data.howHelpsDesc,
+    url: pageUrl
+  });
+
+  const faqSchema = data.faqs ? getFAQSchema(data.faqs) : null;
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Who We Support", url: "https://unlonely.uk/#who-we-support" },
+    { name: currentGroupName, url: pageUrl }
+  ]);
+
+  const combinedSchemas = faqSchema ? [serviceSchema, faqSchema, breadcrumbs] : [serviceSchema, breadcrumbs];
+
   return (
     <div className="who-we-support-page animate-fade-in">
+      <SEO 
+        title={pageTitle}
+        description={pageDescription}
+        pathname={`who-we-support/${slug || 'older-adults'}`}
+        schema={combinedSchemas}
+      />
       {/* Breadcrumb Bar */}
       <div className="support-breadcrumb-bar">
         <div className="container">

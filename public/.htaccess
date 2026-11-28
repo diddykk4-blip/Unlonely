@@ -1,15 +1,65 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
-  # Allow direct access to existing files and directories
+
+  # -------------------------------------------------------------
+  # 1. Canonical 301 Redirects for Legacy / Alternative URLs
+  # -------------------------------------------------------------
+  RewriteRule ^become-companion/?$ /become-a-companion [R=301,L]
+  RewriteRule ^join/?$ /become-a-companion [R=301,L]
+  RewriteRule ^match/?$ /find-a-companion [R=301,L]
+  RewriteRule ^post-op-recovery/?$ /recovery [R=301,L]
+  RewriteRule ^privacy/?$ /privacy-policy [R=301,L]
+  RewriteRule ^terms/?$ /terms-of-service [R=301,L]
+
+  # -------------------------------------------------------------
+  # 2. Direct Execution of API Scripts & Static Assets
+  # -------------------------------------------------------------
+  RewriteRule ^api/ - [L]
+
+  # Existing files and directories serve directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Allow direct execution of api scripts
-  RewriteRule ^api/ - [L]
+  # -------------------------------------------------------------
+  # 3. Known Public Pre-rendered Routes
+  # If requested path matches a known route, serve its index.html or fallback to /index.html
+  # -------------------------------------------------------------
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(about|services|how-it-works|recovery|safety|faqs|contact|become-a-companion|find-a-companion|privacy-policy|terms-of-service|blog|areas/[a-z0-9-]+|who-we-support/[a-z0-9-]+)/?$ $1/index.html [L]
 
-  # Direct all other routes to index.html for client-side routing
-  RewriteRule ^ index.html [L]
+  # If pre-rendered file does not exist, but route is known, fallback to SPA /index.html
+  RewriteRule ^(about|services|how-it-works|recovery|safety|faqs|contact|become-a-companion|find-a-companion|privacy-policy|terms-of-service|blog|areas/[a-z0-9-]+|who-we-support/[a-z0-9-]+)/?$ index.html [L]
+
+  # Homepage fallback
+  RewriteRule ^$ index.html [L]
+
+  # -------------------------------------------------------------
+  # 4. Unknown Routes -> Real HTTP 404
+  # -------------------------------------------------------------
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# -------------------------------------------------------------
+# 5. Cache Control Headers
+# Pre-rendered HTML and index.html should not be cached long term.
+# Static assets in /assets/ are hashed and safe for immutable caching.
+# -------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+  </FilesMatch>
+
+  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
+    Header set Cache-Control "max-age=86400, must-revalidate"
+  </FilesMatch>
+
+  <LocationMatch "^/assets/">
+    Header set Cache-Control "max-age=31536000, immutable"
+  </LocationMatch>
 </IfModule>

@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { submitContactInquiry } from '../services/api';
 import { triggerWelcomeEmail } from '../services/emailService';
+import SEO from '../components/SEO';
+import { getServiceSchema, getFAQSchema, getBreadcrumbSchema } from '../utils/structuredData';
 import './Recovery.css';
 
 const Recovery = () => {
@@ -120,8 +122,25 @@ const Recovery = () => {
     }
   ];
 
+  const recoveryServiceSchema = getServiceSchema({
+    name: "Post-Op Recovery Companionship",
+    description: "Practical non-medical support for the first few weeks at home following surgery: friendly companionship, light meal prep, prescription collection, and lifts to physiotherapy.",
+    url: "https://unlonely.uk/recovery"
+  });
+
+  const recoveryBreadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Recovery Support", url: "https://unlonely.uk/recovery" }
+  ]);
+
   return (
     <div className="recovery-page animate-fade-in">
+      <SEO 
+        title="Companionship After Surgery at Home | Unlonely"
+        description="Compassionate non-medical support for recovery after surgery at home. Friendly company, lifts to physio, and practical home help across the UK."
+        pathname="recovery"
+        schema={[recoveryServiceSchema, getFAQSchema(faqs), recoveryBreadcrumbs]}
+      />
       {/* ====================================================================
           Section 1: Hero (Above the Fold)
           ==================================================================== */}

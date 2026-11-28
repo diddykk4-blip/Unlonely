@@ -5,6 +5,9 @@ import WizardLayout from '../components/WizardLayout';
 import { TextInput, SelectInput, CheckboxGroup, RadioGroup, SingleCheckbox, TextArea } from '../components/FormElements';
 import { submitApplication } from '../services/api';
 import { triggerWelcomeEmail } from '../services/emailService';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
+import { trackEvent } from '../utils/analytics';
 
 const INITIAL_STATE = {
   fullName: '',
@@ -115,6 +118,7 @@ const BecomeCompanion = () => {
 
   const handleNext = async () => {
     if (currentStep < 5) {
+      trackEvent('become_companion_step', { step: currentStep + 1 });
       setCurrentStep(prev => prev + 1);
     } else {
       // Submit
@@ -125,6 +129,7 @@ const BecomeCompanion = () => {
           fields: formData
         };
         await submitApplication('companion_application', payload);
+        trackEvent('become_companion_submit');
         setIsSuccess(true);
 
         // Extract first name safely from full name
@@ -154,6 +159,12 @@ const BecomeCompanion = () => {
   if (isSuccess) {
     return (
       <div className="container" style={{ padding: '4rem 1rem' }}>
+        <SEO 
+          title="Application Submitted | Unlonely"
+          description="Thank you for applying to become an Unlonely companion. We are reviewing your details."
+          pathname="become-a-companion"
+          noindex={true}
+        />
         <div className="success-screen">
           <CheckCircle2 size={80} className="success-icon" />
           <h1 className="wizard-title mb-sm">Application Submitted</h1>
@@ -345,9 +356,21 @@ const BecomeCompanion = () => {
     "Declaration"
   ];
 
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Become a Companion", url: "https://unlonely.uk/become-a-companion" }
+  ]);
+
   return (
-    <WizardLayout
-      title="Join us as a companion"
+    <>
+      <SEO 
+        title="Become a Paid Companion – Flexible Hours | Unlonely"
+        description="Apply to become a vetted paid companion with Unlonely. Enjoy flexible hours, meaningful social connection, and competitive pay across the UK."
+        pathname="become-a-companion"
+        schema={[breadcrumbs]}
+      />
+      <WizardLayout
+        title="Join us as a companion"
       intro="Thank you for wanting to bring connection to others. This takes 10 minutes. All info is confidential."
       currentStep={currentStep}
       totalSteps={5}
@@ -360,6 +383,7 @@ const BecomeCompanion = () => {
     >
       {renderStepContent()}
     </WizardLayout>
+    </>
   );
 };
 

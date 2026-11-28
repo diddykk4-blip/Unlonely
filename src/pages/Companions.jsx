@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Shield, MessageCircle } from 'lucide-react';
+import SEO from '../components/SEO';
+import { getBreadcrumbSchema } from '../utils/structuredData';
 
 const Companions = () => {
+  const breadcrumbs = getBreadcrumbSchema([
+    { name: "Home", url: "https://unlonely.uk" },
+    { name: "Companions", url: "https://unlonely.uk/companions" }
+  ]);
+
   const companions = [
     {
       name: "Sarah Jenkins",
@@ -31,6 +38,12 @@ const Companions = () => {
 
   return (
     <div className="animate-fade-in inner-page">
+      <SEO 
+        title="Meet Our Companions | Unlonely"
+        description="Meet our compassionate, vetted UK companions. Fully DBS checked and ready to provide friendly conversation, home visits, and accompaniment."
+        pathname="companions"
+        schema={[breadcrumbs]}
+      />
       <div className="container">
         <div className="text-center mb-lg">
           <h1>Meet Our Companions</h1>
@@ -90,7 +103,7 @@ const Companions = () => {
         <div className="text-center mt-4" style={{ backgroundColor: '#fff', padding: 'var(--space-md)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
           <h2 className="mb-sm">Become a Companion</h2>
           <p className="mb-md">Are you empathetic, reliable, and looking to make a meaningful difference in someone's life?</p>
-          <Link to="/become-companion" className="btn btn-primary">Learn More & Apply</Link>
+          <Link to="/become-a-companion" className="btn btn-primary">Learn More & Apply</Link>
         </div>
       </div>
     </div>
