@@ -75,7 +75,7 @@ const About = () => {
           }}>
             <h3 style={{ fontSize: '1.6rem', color: '#fff', marginBottom: '0.75rem' }}>Ready to find a companion?</h3>
             <p style={{ color: '#e2e8f0', marginBottom: '1.5rem', maxWidth: '500px', margin: '0 auto 1.5rem' }}>
-              We'll match you with a compassionate local companion within 48 hours.
+              We'll match you with a compassionate local companion. Nationwide in Essex.
             </p>
             <Link to="/find-a-companion" className="btn btn-primary btn-large">
               Find My Companion

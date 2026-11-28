@@ -35,16 +35,22 @@
 
 .social-links {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
 }
 
 .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: rgba(255, 255, 255, 0.8);
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .social-links a:hover {
   color: var(--accent-color);
+  transform: translateY(-2px);
 }
 
 .footer h3 {

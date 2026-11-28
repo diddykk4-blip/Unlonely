@@ -46,7 +46,7 @@ const Home = () => {
             <h1 className="hero-title animate-fade-in" style={{ animationDelay: '0.1s' }}>Alone No More</h1>
             
             <p className="hero-subtitle animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              Get personally matched with a vetted companion for friendly visits, chats, and activities within 48 hours.
+              Get personally matched with a vetted companion for friendly visits, chats, and activities. Nationwide in Essex.
             </p>
 
             {/* USP Highlight Sub-Badge */}
@@ -83,13 +83,13 @@ const Home = () => {
             </div>
 
             <div className="trust-bar animate-fade-in" style={{ animationDelay: '0.4s' }}>
-              <span>48 Hour Matching</span>
+              <span>Nationwide in Essex</span>
               <span className="dot">•</span>
               <span>DBS Vetted Staffs</span>
               <span className="dot">•</span>
               <span>GDPR Protected</span>
               <span className="dot">•</span>
-              <span>UK Wide</span>
+              <span>No Long-Term Contracts</span>
             </div>
           </div>
         </div>
