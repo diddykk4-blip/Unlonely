@@ -54,7 +54,7 @@ const Home = () => {
             <h1 className="hero-title animate-fade-in" style={{ animationDelay: '0.1s' }}>Alone No More</h1>
             
             <p className="hero-subtitle animate-fade-in" style={{ animationDelay: '0.2s' }}>
-              Personally matched with a vetted companion near you.
+              Get personally matched with a vetted companion for friendly visits, chats, and activities. Nationwide in Essex.
             </p>
 
             {/* USP Highlight Sub-Badge */}
