@@ -1,5 +1,3 @@
-import { submitContactInquiry } from '../services/api';
-
 let registered = false;
 
 const TOOLS = [
@@ -169,6 +167,7 @@ const TOOLS = [
         };
       }
 
+      const { submitContactInquiry } = await import('../services/api');
       await submitContactInquiry({ fullName, email, interest, message });
       return {
         content: [

@@ -3,9 +3,9 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { HelmetProvider } from 'react-helmet-async';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import Home from './pages/Home';
 
-// Route-based code splitting for optimal bundle size and Core Web Vitals
-const Home = lazy(() => import('./pages/Home'));
+// Route-based code splitting for secondary routes (keeps homepage instant)
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const HowItWorks = lazy(() => import('./pages/HowItWorks'));

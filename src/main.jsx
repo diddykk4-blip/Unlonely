@@ -13,6 +13,9 @@ registerWebMcpTools()
 if (typeof document !== 'undefined' && document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', registerWebMcpTools, { once: true })
 }
+if (typeof window !== 'undefined') {
+  window.addEventListener('load', registerWebMcpTools, { once: true })
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
