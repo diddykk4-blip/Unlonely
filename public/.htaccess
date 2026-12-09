@@ -13,30 +13,42 @@
   RewriteRule ^terms/?$ /terms-of-service [R=301,L]
 
   # -------------------------------------------------------------
-  # 2. Direct Execution of API Scripts & Static Assets
+  # 2. Direct Execution of API Scripts & .well-known Discovery
   # -------------------------------------------------------------
   RewriteRule ^api/ - [L]
-
-  # Existing files and directories serve directly
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+  RewriteRule ^\.well-known/ - [L]
 
   # -------------------------------------------------------------
-  # 3. Known Public Pre-rendered Routes
-  # If requested path matches a known route, serve its index.html or fallback to /index.html
+  # 3. Markdown Content Negotiation for AI Agents (Accept: text/markdown)
+  # Runs before file/directory checks so "/" and pre-rendered folders
+  # serve Markdown representations when requested by an agent.
   # -------------------------------------------------------------
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !\.md$ [NC]
+  RewriteRule ^$ index.md [L]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !\.md$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+  RewriteRule ^(about|services|how-it-works|recovery|safety|faqs|contact|become-a-companion|find-a-companion|privacy-policy|terms-of-service|blog|areas/[a-z0-9-]+|who-we-support/[a-z0-9-]+)/?$ $1/index.md [L]
+
+  # -------------------------------------------------------------
+  # 4. Homepage & Known Public Pre-rendered HTML Routes
+  # -------------------------------------------------------------
+  RewriteRule ^$ index.html [L]
+
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(about|services|how-it-works|recovery|safety|faqs|contact|become-a-companion|find-a-companion|privacy-policy|terms-of-service|blog|areas/[a-z0-9-]+|who-we-support/[a-z0-9-]+)/?$ $1/index.html [L]
+
+  # Existing files serve directly (images, css, js, robots.txt, sitemap.xml, llms.txt, .md)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
 
   # If pre-rendered file does not exist, but route is known, fallback to SPA /index.html
   RewriteRule ^(about|services|how-it-works|recovery|safety|faqs|contact|become-a-companion|find-a-companion|privacy-policy|terms-of-service|blog|areas/[a-z0-9-]+|who-we-support/[a-z0-9-]+)/?$ index.html [L]
 
-  # Homepage fallback
-  RewriteRule ^$ index.html [L]
-
   # -------------------------------------------------------------
-  # 4. Unknown Routes -> Real HTTP 404
+  # 5. Unknown Routes -> Real HTTP 404
   # -------------------------------------------------------------
   RewriteRule ^ - [R=404,L]
 </IfModule>
@@ -44,22 +56,49 @@
 ErrorDocument 404 /404.html
 
 # -------------------------------------------------------------
-# 5. Cache Control Headers
-# Pre-rendered HTML and index.html should not be cached long term.
-# Static assets in /assets/ are hashed and safe for immutable caching.
+# 6. MIME Types & Agent / Cache Headers
 # -------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddCharset UTF-8 .md
+  AddType application/json .json
+</IfModule>
+
 <IfModule mod_headers.c>
+  # Markdown representations for agents
+  <FilesMatch "\.md$">
+    Header set Content-Type "text/markdown; charset=utf-8"
+    Header set Vary "Accept"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+  </FilesMatch>
+
+  # HTML pages: advertise agent resources via RFC 8288 Link header & disable long caching
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires 0
+    Header set Vary "Accept"
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
   </FilesMatch>
 
-  <FilesMatch "^(sitemap\.xml|robots\.txt)$">
-    Header set Cache-Control "max-age=86400, must-revalidate"
+  # Machine discovery files
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt)$">
+    Header set Cache-Control "max-age=3600, must-revalidate"
   </FilesMatch>
 
-  <LocationMatch "^/assets/">
+  <FilesMatch "^server-card\.json$">
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  # Static hashed JS/CSS/fonts safe for immutable caching
+  <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "max-age=31536000, immutable"
-  </LocationMatch>
+  </FilesMatch>
+
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico)$">
+    Header set Cache-Control "max-age=604800"
+  </FilesMatch>
 </IfModule>

@@ -532,7 +532,11 @@ const Recovery = () => {
                 </a>
               </div>
             ) : (
-              <form onSubmit={handleFormSubmit}>
+              <form
+                onSubmit={handleFormSubmit}
+                toolname="submit_post_op_recovery_enquiry"
+                tooldescription="Submit an enquiry for post-surgery non-medical home companionship and physiotherapy transport."
+              >
                 {errorMessage && (
                   <div style={{ 
                     background: '#fef2f2', 

@@ -115,7 +115,12 @@ const Contact = () => {
                 </p>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+                toolname="submit_contact_enquiry"
+                tooldescription="Submit a general contact enquiry or callback request to the Unlonely companionship team."
+              >
                 {errorMessage && (
                   <div className="form-error-alert" style={{ color: '#d32f2f', fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                     {errorMessage}

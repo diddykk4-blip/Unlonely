@@ -1,8 +1,9 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom';
+import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import Layout from './components/Layout';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -21,51 +22,33 @@ import Recovery from './pages/Recovery';
 import AreaPage from './pages/AreaPage';
 
 export function render(url, helmetContext = {}) {
-  // Determine page component based on URL
-  let pageContent = null;
-  const cleanUrl = url.split('?')[0].replace(/\/+$/, '') || '/';
-
-  if (cleanUrl === '/') {
-    pageContent = <Home />;
-  } else if (cleanUrl === '/about') {
-    pageContent = <About />;
-  } else if (cleanUrl === '/services') {
-    pageContent = <Services />;
-  } else if (cleanUrl === '/how-it-works') {
-    pageContent = <HowItWorks />;
-  } else if (cleanUrl === '/companions') {
-    pageContent = <Companions />;
-  } else if (cleanUrl === '/safety') {
-    pageContent = <Safety />;
-  } else if (cleanUrl === '/faqs') {
-    pageContent = <FAQs />;
-  } else if (cleanUrl === '/contact') {
-    pageContent = <Contact />;
-  } else if (cleanUrl === '/become-a-companion') {
-    pageContent = <BecomeCompanion />;
-  } else if (cleanUrl === '/find-a-companion') {
-    pageContent = <FindCompanion />;
-  } else if (cleanUrl === '/privacy-policy') {
-    pageContent = <PrivacyPolicy />;
-  } else if (cleanUrl === '/terms-of-service') {
-    pageContent = <TermsOfService />;
-  } else if (cleanUrl === '/recovery') {
-    pageContent = <Recovery />;
-  } else if (cleanUrl === '/blog') {
-    pageContent = <Blog />;
-  } else if (cleanUrl.startsWith('/who-we-support/')) {
-    pageContent = <WhoWeSupportDetail />;
-  } else if (cleanUrl.startsWith('/areas/')) {
-    pageContent = <AreaPage />;
-  } else {
-    pageContent = <Home />;
-  }
-
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
       <StaticRouter location={url}>
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-          {pageContent}
+          <Navbar />
+          <main style={{ flex: 1, paddingTop: '80px' }}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/companions" element={<Companions />} />
+              <Route path="/who-we-support/:slug" element={<WhoWeSupportDetail />} />
+              <Route path="/safety" element={<Safety />} />
+              <Route path="/faqs" element={<FAQs />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/become-a-companion" element={<BecomeCompanion />} />
+              <Route path="/find-a-companion" element={<FindCompanion />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/recovery" element={<Recovery />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/areas/:town" element={<AreaPage />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </main>
+          <Footer />
         </div>
       </StaticRouter>
     </HelmetProvider>

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/draft/server-card.schema.json",
+  "name": "unlonely",
+  "version": "1.0.0",
+  "serverInfo": {
+    "name": "unlonely",
+    "title": "Unlonely Companionship Service",
+    "version": "1.0.0"
+  },
+  "description": "Official Model Context Protocol server for Unlonely (unlonely.uk) — non-medical UK social companionship for older adults, post-surgery recovery, remote workers, new mothers, and bereavement support.",
+  "endpoint": "https://unlonely.uk/api/mcp.php",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://unlonely.uk/api/mcp.php"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "documentation": "https://unlonely.uk/llms.txt"
+}
